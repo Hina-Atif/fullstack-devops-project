@@ -1,0 +1,17 @@
+# Create docker-compose.yml in project root
+Set-Content -Path "docker-compose.yml" -Value @"
+version: '3.9'
+services:
+  backend:
+    build: ./src/backend
+    ports:
+      - '8080:8080'
+    volumes:
+      - ./src/backend:/app
+  frontend:
+    build: ./src/frontend
+    ports:
+      - '5173:5173'
+    volumes:
+      - ./src/frontend:/app
+"@
